@@ -2,12 +2,29 @@
 
 **12 December 2026** · Lean 4.36.0 · Mathlib v4.36.0 at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
 
-The build and all five axiom audits passed. Comparator accepted the two local exports with all six checkers enabled. **The local comparison ran without the nested sandbox.** This is a local check of the supplied exports. It gives no certification of the export environment. An official Palomar run remains outstanding.
+The build and both axiom audits passed. Comparator accepted the two local exports with all six checkers enabled. **The local comparison ran without the nested sandbox.** This is a local check of the supplied exports. It gives no certification of the export environment. An official Palomar run remains outstanding.
 
-## Scope of the checks
+## Full development
 
-- The project and the separate single-file edition compiled. The latter combines the same proof modules and the audit without the challenge.
-- The only five placeholder warnings came from the statement file. The solution uses no additional axioms. The complete Lean output for the five audited declarations appears below.
+The full build completed with Lean 4.36.0. [AuditAll.lean](AuditAll.lean) checks the declarations loaded from all proof modules, including their internal helpers. Only [Challenge.lean](Challenge.lean) contains placeholders, one per comparison statement. It is built separately from the proofs.
+
+```text
+Checked 625 declarations including 468 theorems in 32 modules.
+All dependencies permitted by [propext, Classical.choice, Quot.sound].
+'BST.PlaneSpace.symplectic_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.natural_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.full_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.finitary_algebraicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.sp_singular_of_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.nonzero_discontinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.symplectic_acl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.symplectic_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## Scope of the comparison
+
+- The comparison covers the original five targets in [Solution.lean](Solution.lean). The supplementary results are checked by the full Lean build and axiom audit. See [PROOFS.md](PROOFS.md) for the correspondence with the paper.
+- The axiom audit of each of the five targets appears below.
 - Palomar's local metadata parser, v0.4 schema, source checks, comparator configuration parser and toolchain check passed. The nine dependency checkouts matched the pinned revisions. Mathlib and the project select the same Lean toolchain.
 - Bubblewrap could not set up the nested sandbox on this host. The two modules were exported separately with Lean 4.36.0's `leanexport` and compared with the supplied `comparator.json`, both export arguments, `--paranoid` and `--inadvisably-no-sandbox`. Use the normal sandboxed command in the README for a new run on a compatible host.
 - In an additional replay, the con-ron binary selected by Palomar's checker manifest for Lean 4.36.0 (release v4.37.0-rc2) passed its SHA-256 check and accepted the solution export with `--verified`. The project toolchain remains Lean 4.36.0.

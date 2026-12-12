@@ -1,6 +1,6 @@
 name = "OligomorphicIdentities"
 version = "1.0.0"
-defaultTargets = ["Solution", "Challenge"]
+defaultTargets = ["MixedIdentities", "Solution", "Challenge"]
 
 [[require]]
 name = "mathlib"
@@ -43,3 +43,66 @@ name = "Relative"
 
 [[lean_lib]]
 name = "Mycielski"
+
+[[lean_lib]]
+name = "BackForth"
+
+[[lean_lib]]
+name = "DualAction"
+
+[[lean_lib]]
+name = "DualInfinite"
+
+[[lean_lib]]
+name = "DualSurj"
+
+[[lean_lib]]
+name = "ExampleGeometry"
+
+[[lean_lib]]
+name = "Examples"
+
+[[lean_lib]]
+name = "ExtrasTopology"
+
+[[lean_lib]]
+name = "FreeExamples"
+
+[[lean_lib]]
+name = "FullSp"
+
+[[lean_lib]]
+name = "MPGeometry"
+
+[[lean_lib]]
+name = "MPLinear"
+
+[[lean_lib]]
+name = "MPSimple"
+
+[[lean_lib]]
+name = "MixedIdentities"
+
+[[lean_lib]]
+name = "Obstruction"
+
+[[lean_lib]]
+name = "PlaneSpace"
+
+[[lean_lib]]
+name = "SpDensity"
+
+[[lean_lib]]
+name = "SpSimple"
+
+[[lean_lib]]
+name = "SpUnion"
+
+[[lean_lib]]
+name = "Symplectic"
+
+[[lean_lib]]
+name = "SymplecticResults"
+
+[[lean_lib]]
+name = "TransvectionData"

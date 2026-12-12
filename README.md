@@ -11,7 +11,11 @@ This proves [Conjecture 1 of Bodirsky, Schneider and Thom](https://doi.org/10.10
 
 [Read the paper (PDF)](manuscript/MixedIdentities-CMUC.pdf) · [LaTeX source](manuscript/MixedIdentities-CMUC.tex)
 
-Section 5 proves that no action of the finitary symplectic group over the field of two elements admits the infinite-dimensional higher Neumann modular pregeometry of Marimon and Pinsker. The singularity of mixed identities for that group was already known from [Bradford, Ersoy, Schneider and Thom, Theorem A](https://arxiv.org/abs/2608.14537). Proposition 8, the examples and the consequence about infinitely many witnesses have prose proofs only. The table below specifies the scope of the Lean verification.
+[MixedIdentities.lean](MixedIdentities.lean) is the entry point for the full proof. It imports [Solution.lean](Solution.lean) and the supplementary modules. The comparison uses the five original statements in `Solution.lean`. See [the proof guide](PROOFS.md) for the remaining results and for the correspondence between the paper and the formal arguments.
+
+Section 5 asks which actions satisfy the geometric criterion of Marimon and Pinsker. Over the two-element field, the finitary symplectic group of a countable orthogonal sum of planes has no such action. The full symplectic group does have one, on the algebraic dual modulo the functionals represented by vectors. The finitary group is dense in the full group and acts trivially on that quotient. Singularity passes by density even though the criterion fails for the subgroup.
+
+Singularity for these two particular groups was already known. See [Bradford, Ersoy, Schneider and Thom, Theorem A(ii)](https://arxiv.org/abs/2608.14537) for the finitary group and [Bodirsky, Schneider and Thom, Corollary 3.3.3](https://doi.org/10.1017/jsl.2025.10123) for the full group.
 
 ## Where to start
 
@@ -43,17 +47,20 @@ The manuscript uses Ramsey's theorem. Lean proves the finite comparisons directl
 | [Patterns](Patterns.lean), [Roelcke](Roelcke.lean) | Obtain finite approximate patterns and prove uniform separation. |
 | [Relative](Relative.lean), [Mycielski](Mycielski.lean) | Factor the retraction, prove the category statement and construct the continuum family. |
 
+The [proof guide](PROOFS.md) continues through the supplementary results, including Propositions 8 and 9.
+
 ## Build and check
 
 Open the extracted folder in VS Code with the Lean 4 extension, or use a terminal with Elan and Git installed. Run the following from the directory containing `lean-toolchain`. Keep the checked-in manifest to reproduce the pinned dependencies.
 
 ```sh
 lake exe cache get
-lake build Solution
+lake build MixedIdentities
 lake env lean Audit.lean
+lake env lean AuditAll.lean
 ```
 
-The cache step downloads Mathlib build products. It can be omitted if building dependencies from source. Each declaration in [Audit.lean](Audit.lean) reports exactly `propext`, `Classical.choice` and `Quot.sound`.
+The cache step downloads Mathlib build products. It can be omitted if building dependencies from source. Each declaration in [Audit.lean](Audit.lean) reports exactly `propext`, `Classical.choice` and `Quot.sound`. [AuditAll.lean](AuditAll.lean) checks all 32 proof modules against the same list.
 
 For a sandboxed comparison on a supported Linux host, run
 

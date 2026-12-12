@@ -18,11 +18,11 @@ sources:
     authors: ["Yi Taifeng"]
     type: other
     id: "Yi Taifeng, manuscript/MixedIdentities-CMUC.pdf, 12 December 2026."
-    location: "Theorems 1, 2 and 4, Lemmas 3 and 5, Corollaries 6 and 7"
+    location: "Theorems 1, 2 and 4, Lemmas 3 and 5, Corollaries 6 and 7, Propositions 8 and 9 and accompanying examples"
     relationship: formalizes
     note: >-
       This project's informal proof was developed with AI assistance before the Lean code.
-      Proposition 8 is outside the scope of the formalization.
+      The full development includes the symplectic comparison and the descent argument.
   - title: "Mixed identities for oligomorphic automorphism groups"
     authors: ["Manuel Bodirsky", "Jakob Schneider", "Andreas Thom"]
     id: "https://doi.org/10.1017/jsl.2025.10123"
@@ -34,16 +34,24 @@ sources:
     authors: ["Paolo Marimon", "Michael Pinsker"]
     id: "https://arxiv.org/abs/2606.24741v2"
     type: paper
-    location: "Conjecture 1.1, Theorem A and Theorem 3.8"
+    location: "Conjecture 1.1, Theorem A, Definitions 2.14, 2.16 and 2.23, Fact 2.21 and Theorem 3.8"
     relationship: background
     note: "Action formulation and previous positive results under additional hypotheses."
+
+  - title: "Mixed identities for simple locally finite groups"
+    authors: ["Henry Bradford", "Kıvanç Ersoy", "Jakob Schneider", "Andreas Thom"]
+    id: "https://arxiv.org/abs/2608.14537"
+    type: paper
+    location: "Theorem A(ii) and Remark 5.23"
+    relationship: background
+    note: "Prior singularity result for the finitary group in Section 5."
 
 classification:
   arxiv: ["math.GR", "math.LO"]
   msc2020: ["20B07", "20F70", "20E05", "22A05"]
 
 status:
-  scope: "The two permutation action theorems, the uniform escape theorem, its word-image consequence and both relative free subgroup corollaries."
+  scope: "Five comparison targets for Theorems 1, 2 and 4 and Corollaries 6 and 7. Additional Lean proofs cover Lemmas 3 and 5, Propositions 8 and 9, the examples, infinite witnesses and density descent."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]

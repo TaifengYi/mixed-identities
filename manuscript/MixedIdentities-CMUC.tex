@@ -43,11 +43,12 @@
 \keywords{Oligomorphic group, mixed identity, word map, free subgroup, Roelcke precompactness}
 
 \begin{abstract}
-We prove the conjecture of Bodirsky, Schneider and Thom that all
-mixed identities of infinite oligomorphic permutation groups are
+We prove a conjecture of Bodirsky, Schneider and Thom. Every mixed
+identity of a group acting oligomorphically on an infinite set is
 singular. The proof combines an ordered walk in a free group with
-Ramsey's theorem. No action of the finitary symplectic group over
-the two-element field meets Marimon and Pinsker's geometric criterion.
+Ramsey's theorem. Over the two-element field the full symplectic group
+of a countably infinite sum of planes meets Marimon and Pinsker's geometric
+criterion, whereas its dense finitary subgroup has no such action.
 In a Roelcke precompact group which is not precompact, regular word
 images on nonempty open boxes fail to be left precompact. In the
 Polish case, for each countable subgroup $D$ we obtain dense free
@@ -124,11 +125,11 @@ singularity~\cite[Remark~2.5]{MP}. In particular, a finite cover
 inherits such an action from its base even if the cover does not split. Infinite-dimensional general linear groups
 also fall under~\cite[Corollary~4.5]{MP}, by linear span.
 
-There is nevertheless a distinction at the level of groups.
-Proposition~\ref{symp} rules out \emph{every} such action for the
-finitary symplectic group over $\mathbb F_2$, including actions with
-a kernel. Singularity for this particular group was already known
-\cite[Theorem~A]{BEST}.
+For the finitary symplectic group over $\mathbb F_2$ the criterion
+fails for every action, even one with a kernel. It does apply to
+the full group, and singularity passes to the finitary subgroup by
+density (Propositions~\ref{symp} and~\ref{full}). The distinction
+concerns the criterion itself. Singularity here was known~\cite[Theorem~A(ii)]{BEST}.
 
 \subsection*{Why record the constants?}
 Once we decide where $h$ sends a point, we have also decided where
@@ -295,12 +296,12 @@ $\mathbf g\in G^r$ satisfies
 \[
               \bigl|\{a\in A:w(\mathbf g)a\notin E(a)\}\bigr|=\infty .
 \]
-Indeed, partition $A$ into countably many infinite sets $A_m$. For
-each $m$, having a witness in $A_m$ is open by continuity of evaluation
-on the discrete set $\om$, and dense by Theorem~\ref{avoid}. Their
-intersection is comeagre and dense by the Baire category theorem,
-since $G$ is Polish. In particular, taking $E(a)=\{a\}$ shows that
-for a generic substitution the word moves infinitely many points of $A$.
+Indeed, for each finite $B\subseteq A$, the existence of a witness
+in $A\setminus B$ is an open condition by continuity of evaluation on
+the discrete set $\om$. It is dense by Theorem~\ref{avoid}. There are
+only countably many such $B$, and $G^r$ is Polish. In particular,
+taking $E(a)=\{a\}$ shows that for a generic substitution the word
+moves infinitely many points of $A$.
 
 \section{Uniform separation of word values}
 
@@ -464,12 +465,11 @@ is finite, by covering $K$ by finitely many left cosets of the
 stabilizer of $a$. Thus Theorem~\ref{avoid} with $E(a)=Ka$ also
 gives the conclusion of Theorem~\ref{top} for this core.
 
-The core need not be trivial in general. For example,
-$\Sym(\N)\times\mathbb T$, where $\mathbb T$ is the circle group,
-is Roelcke precompact by taking products of finite covers, and its
-first factor prevents precompactness. Every identity neighbourhood
-contains nonidentity elements of the central circle factor, and each
-of these belongs to every conjugate of that neighbourhood.
+The core need not be trivial. Take $\Sym(\N)\times T$ with $T$ an
+infinite compact abelian group, for example $T=C_2^{\N}$. Products
+of finite covers give Roelcke precompactness, and the first factor
+prevents precompactness. Every identity neighbourhood contains a
+nonidentity element of the central factor and so does its core.
 
 \section{Dense free subgroups and retractions}
 
@@ -603,16 +603,15 @@ generating a subgroup $F$ with $F\cap C=\{1\}$ such that the natural
 map $D*F\to G$ is injective?}
 
 \newpage
-\section{A group outside the geometric hypotheses}\label{sec:symp}
+\section{The finitary symplectic group and its closure}\label{sec:symp}
 
 Let $V$ be the orthogonal direct sum of countably many symplectic
-planes over $\mathbb F_2$, with form $\langle\ ,\ \rangle$. Let $G$
-be the union of the symplectic groups of the first $n$ planes, each
-acting identically on the remaining planes. The singularity of mixed
-identities is known for this finitary group~\cite[Theorem~A]{BEST}
-and for the full symplectic group~\cite[Corollary~3.3.3]{BST}.
-Can the geometric criterion of~\cite[Theorem~3.8]{MP} explain the
-finitary case if we are free to change the action?
+planes over $\mathbb F_2$, with form $\langle\ ,\ \rangle$. Write
+$H=\mathrm{Sp}(V)$ and let $G$ be the union of the symplectic groups
+of the first $n$ planes, acting identically on the remaining planes.
+Singularity is known for $G$ by~\cite[Theorem~A(ii)]{BEST} and for
+$H$ by~\cite[Corollary~3.3.3]{BST}. Our question is which of these
+groups admits an action to which~\cite[Theorem~3.8]{MP} applies.
 
 \begin{prop}\label{symp}
 The natural action of $G$ on $V$ is oligomorphic. No action of $G$
@@ -621,28 +620,54 @@ higher Neumann property. In particular, $G$ has no action on an
 infinite set without algebraicity.
 \end{prop}
 
-We recall the condition from~\cite[Definitions~2.14 and~2.23]{MP}.
-A pregeometry is a closure operator of finite character satisfying
-exchange. Write $\dim$ for rank, the size of a basis. Modularity
-gives, for closed sets $P,Q$ of finite rank,
+We specify the hypotheses. A pregeometry is a closure operator of
+finite character satisfying exchange. Write
+$A\perp_B D$ if $\cl(A\cup B)\cap\cl(D\cup B)=\cl(B)$.
+Modularity means that for all closed $P,Q$, with cardinal addition,
 \[
-  \dim\cl(P\cup Q)+\dim(P\cap Q)=\dim P+\dim Q.
+  \dim\cl(P\cup Q)+\dim(P\cap Q)=\dim P+\dim Q,
 \]
-The higher Neumann property says that for finite point sets $B,C$,
+where dimension is the size of a basis. Equivalently, if
+$B\subseteq C\subseteq D$ and $A\perp_B D$, then $A\perp_C D$
+\cite[Definition~2.16 and Fact~2.21]{MP}. We use this equivalent
+form in Lean and only finite ranks in computations.
+
+The higher Neumann condition is that for finite point sets $B,C$,
 a point $a\notin\cl(B)$ and a finite $\Sigma\subseteq G$, there is
 $h$ in the pointwise stabilizer $G_{(B)}$ such that
 \begin{equation}\label{HN}
        \cl(\Sigma h a)\cap\cl(C)=\cl(\varnothing).
 \end{equation}
-Here exchange identifies $a\notin\cl(B)$ with independence from $B$
-for a point outside $\cl(\varnothing)$. Points in $\cl(\varnothing)$
-impose no further condition. With the identity closure this property
-holds for actions without algebraicity, since the orbit of $a$ under
-$G_{(B)}$ can avoid the finite set $\Sigma^{-1}C$.
+This is equivalent to~\cite[Definitions~2.14 and~2.23]{MP}. There
+the hypothesis is $\{a\}\perp_\varnothing B$, which by exchange
+means $a\notin\cl(B)$ or $a\in\cl(\varnothing)$. In the latter case
+invariance gives~\eqref{HN} with $h=1$. For actions without
+algebraicity the identity closure works, since $G_{(B)}a$ can avoid
+the finite set $\Sigma^{-1}C$.
 
+One calculation explains why changing the action is necessary.
+Put $t_u(d)=d+\langle d,u\rangle u$. Choose $a,b$ with
+$\langle a,b\rangle=1$, and take $B=C=\{b\}$ and $\Sigma=\{1,t_b\}$.
+For every isometry $h$ fixing $b$,
+\[
+                       ha+t_bha=b .
+\]
+Thus $b$ belongs to the span of $\Sigma ha$, contradicting~\eqref{HN}
+for linear span on $V$, for either group.
+
+In fact algebraic closure on finite sets \emph{is} linear span here.
+The stabilizer of a finite $A$ fixes its span pointwise. If $d$ lies
+outside that span, the system $u\perp A$, $\langle d,u\rangle=1$
+has infinitely many solutions by nondegeneracy and infinite dimension.
+The maps $t_u$ fix $A$ and send $d$ to the distinct points $d+u$.
+Consequently the alternative argument suggested
+in~\cite[Remark~5.23]{BEST}, if applied over $\mathbb F_2$, would
+stop at this step. The main theorem of~\cite{BEST} is unaffected.
+
+\newpage
 \begin{proof}[Proof of Proposition~\ref{symp}]
-For $u\in V$ put $t_u(d)=d+\langle d,u\rangle u$. For $u\ne0$
-this is a symplectic transvection of order two, and
+For $u\ne0$ the map $t_u$ is a symplectic transvection of order two,
+and
 $g t_u g^{-1}=t_{gu}$ for $g\in G$. We first check that these maps
 carry any tuple to any other with the same linear relations and
 pairings. Work in a finite sum of initial planes containing both tuples.
@@ -659,7 +684,22 @@ $t_{b+d}$ sends $b$ to $d$ and $t_{d+c}$ sends $d$ to $c$, both
 fixing $A$ pointwise. This completes the induction. There are finitely
 many possible data at each tuple length, giving oligomorphicity.
 Applying the argument to a basis and its image also shows that the
-transvections generate $G$.
+transvections generate $G$. In particular $G$ is dense in $H$ for
+pointwise convergence on $V$, since each $g\in H$ preserves the data
+of every finite tuple.
+
+The group $G$ is simple. Indeed, a quotient killing some $g$ with
+$gu\ne u$ identifies $t_u$ and $t_{gu}$. By the tuple argument this
+holds for every pair of distinct nonzero vectors with the same pairing
+as $u,gu$. Any two distinct nonzero vectors have a common third
+vector with that prescribed pairing to both, by nondegeneracy and
+infinite dimension. Thus all nontrivial transvections have one image
+$q$, with $q^2=1$. Choose independent pairwise orthogonal $a,b,c$.
+Then $E(a,b)=t_{a+b}t_b t_a$ adds
+$\langle d,b\rangle a+\langle d,a\rangle b$ to $d$. Consequently
+$E(a,b+c)=E(a,b)E(a,c)$, giving $q=q^2$ in the quotient. This
+proves simplicity and rules out any nontrivial proper quotient
+in~\cite[Remark~2.5]{MP}.
 
 We turn to an arbitrary action of $G$ satisfying the geometric
 hypotheses. The proof has two steps. First, the transvections moving
@@ -693,9 +733,13 @@ show that $S_x$ is an affine hyperplane. The key is that an odd
 linear relation would force one of its transvections to commute with
 any given transvection.
 
-We claim that no odd number of members of $S_x$ sum to zero.
-Suppose $u_1+\cdots+u_m=0$ with $m$ odd and each $u_i\in S_x$.
-Put $K=\langle t_{u_i}:1\le i\le m\rangle$ and $B=Kx$. The group
+\smallskip
+\noindent\textbf{Claim.} No odd number of elements of $S_x$ sum to zero.
+\[
+        u_1+\cdots+u_m\ne0
+        \qquad (u_1,\ldots,u_m\in S_x,\ m\text{ odd}).
+\]
+Suppose otherwise. Put $K=\langle t_{u_i}:1\le i\le m\rangle$ and $B=Kx$. The group
 $K$ is finite, since it acts on finitely many initial planes and
 fixes the rest pointwise. Some $v$ satisfies $t_v x\notin\cl(B)$.
 Otherwise every $t_v$ would send $B$ into $\cl(B)$, since
@@ -715,17 +759,25 @@ we have $z=lh t_v x=t_{lhv}x$ and
           =l h t_v t_{u_i}x\ne z ,
 \]
 where the inequality follows from $t_{u_i}x\ne x$.
-Discard indices with $t_{u_i}z=z$. Every $l\in L$ must send at least
-one prescribed point $h t_v t_{u_i}x$ to the corresponding target
-$t_{u_i}z$. Each such target has
-infinite $L$-orbit by~\eqref{line}. Choose a finite subgroup $L_0$
-of $L$ in which each of these orbits has more than $m$ elements.
-This is possible by collecting finitely many witnesses for each
-orbit and using local finiteness. For each remaining $i$ the elements
-of $L_0$ sending the prescribed point to its target form either the
-empty set or a coset of the target stabilizer. They therefore account
-for less than $1/m$ of $L_0$. These possibilities cannot cover $L_0$,
-proving the claim.
+
+Every $l\in L$ would therefore have to make one of at most $m$
+prescribed moves, sending $h t_v t_{u_i}x$ to $t_{u_i}z\ne z$.
+Each such target lies outside $\cl(B\cup\{z\})$ by~\eqref{line},
+since both $z$ and $t_{u_i}z$ belong to $Kz$.
+
+Here is why all these moves can be avoided at once. For finite
+$A,P,T$ with $A\cap\cl(P)=\varnothing$, we can find
+$k\in G_{(P)}$ with $kA\cap T=\varnothing$.
+Induct on $|A|$, the empty case being clear. Choose $a\in A$ and
+use~\eqref{HN} to move it, fixing $P$, to $a'$ outside
+$\cl(P\cup T)$. Call this move $s$. By exchange
+$\cl(P\cup\{a'\})\cap T\subseteq\cl(P)$. Thus the points of $sA$
+in $\cl(P\cup\{a'\})$ will stay outside $T$ under every element
+fixing $P\cup\{a'\}$. Apply induction to the remaining points with
+this enlarged base. Composing with $s$ proves the assertion.
+Take $P=B\cup\{z\}$, let $A$ consist of the targets and $T$ of the
+sources of the prescribed moves. Then $k^{-1}\in L$ makes none of
+them, proving the claim.
 
 Consequently the assignment $u\mapsto1$ on $S_x$ extends to a linear
 functional $f_x$ on $V$, since every linear relation has even length.
@@ -776,20 +828,88 @@ the single line containing $M_v$ contains all of $X$. This contradicts
 infinite dimension.
 \end{proof}
 
+\subsection*{What changes on passing to the closure?}
+Write $j(v)=\langle v,\,\cdot\,\rangle\in V^*$, where $V^*$ is the
+algebraic dual. The transvection $t_v$ changes a functional $f$ by the
+represented functional $f(v)j(v)$. Passing to the quotient therefore
+removes the obstruction exhibited by the natural action.
+
+\begin{prop}\label{full}
+On $W=V^*/j(V)$ the action $g[f]=[f\circ g^{-1}]$ of $H$ preserves
+an infinite-dimensional modular pregeometry with the higher Neumann
+property, namely linear span. The subgroup $G$ acts trivially.
+\end{prop}
+
+\begin{proof}
+The action is well defined since $gj(v)=j(gv)$, and the calculation
+above handles the generators of $G$. The dual is uncountable, since
+a functional is specified by arbitrary binary values on a countably
+infinite basis. As $j(V)$ is countable, $W$ is uncountable and hence
+infinite-dimensional. Linear span is modular.
+
+We show that $H$ carries any independent $m$-tuple in $W$ to any
+other. Choose representatives $f_i$ and $q_i$ of the two tuples and
+let $P,Q:V\to\mathbb F_2^m$ be the maps with these coordinates.
+For every finite $A\subseteq V$,
+\[
+              P(A^\perp)=Q(A^\perp)=\mathbb F_2^m .
+\]
+Indeed, failure for $P$ would give a nonzero combination of the $f_i$
+vanishing on $A^\perp$. It would factor through the map
+$v\mapsto(\langle v,a\rangle)_{a\in A}$, hence be a combination of
+the $j(a)$, contrary to independence modulo $j(V)$. The proof for
+$Q$ is the same.
+
+We construct $g\in H$ with $Qg=P$ by going back and forth. Suppose
+an isometry $g$ already has $Qg=P$ on a finite set $A$ and fails
+at $b$. Then $gb$ is outside the span of $gA$. By nondegeneracy
+choose $u\perp gA$ with $\langle gb,u\rangle=1$. By the preceding
+surjectivity choose $v$ with
+\[
+        v\perp (gA\cup\{gb\}),\qquad Qv=Pb-Q(gb)-Qu .
+\]
+Now $t_{u+v}g$ agrees with $g$ on $A$ and sends $b$ to $gb+u+v$,
+as required. The same step for $g^{-1}$ interchanges $P$ and $Q$.
+Start with the identity and enumerate $V$. At each stage include
+the next vector in both domain and range, retaining every previously
+matched pair. The maps and their inverses stabilize pointwise, giving
+mutually inverse linear isometries. The resulting $Qg=P$ means
+$g[f_i]=[q_i]$ for every $i$.
+
+In particular the stabilizer of a finite $B\subseteq W$ is transitive
+off its span, by adjoining one vector to a basis of that span.
+Given also $C,\Sigma$ as in~\eqref{HN}, choose a complement $D$
+to the span of $C$. The intersection of the $\sigma^{-1}D$ for
+$\sigma\in\Sigma$ has finite codimension, so contains a vector
+outside the span of $B$. Move $a$ there while fixing $B$.
+Then $\Sigma ha\subseteq D$, proving~\eqref{HN}.
+\end{proof}
+
+\subsection*{Descent by density}
+The orbit map of any nonzero class in $W$ is discontinuous for
+every Hausdorff topology on $W$. It is constant on the dense subgroup
+$G$ and nonconstant on $H$. This poses no difficulty for the abstract
+criterion~\cite[Remark~2.5 and Theorem~3.8]{MP}, which gives
+singularity for $H$.
+
+A word with constants in $G$ that vanishes on $G^r$ also
+vanishes on $H^r$ by continuity of evaluation in the pointwise
+topology on $V$. Its content is unchanged when the constants are
+viewed in $H$. Thus singularity descends to $G$ by density, although
+no action of $G$ itself satisfies the criterion.
+
 \section*{Formal verification}
 
-Theorems~\ref{main}, \ref{avoid} and~\ref{top} and
-Corollaries~\ref{generic} and~\ref{large} have been formalized in
-Lean~4.36.0 with the corresponding Mathlib release. The source is at
-\url{https://github.com/TaifengYi/mixed-identities}. The five
-declarations in \texttt{Solution.lean}, in the namespace
-\texttt{MixedIdentities}, use only propositional extensionality,
-classical choice and quotient soundness. Theorem~\ref{top} has
-separate declarations for uniform separation and for the failure of
-left precompactness. The two free subgroup corollaries share a single
-declaration. Proposition~\ref{symp}, the illustrative examples and the
-consequence about infinitely many witnesses are outside the scope
-of these checks.
+The proof uses Lean~4.36.0 and Mathlib~v4.36.0. The sources are at
+\begin{center}
+\url{https://github.com/TaifengYi/mixed-identities}.
+\end{center}
+The entry point \texttt{MixedIdentities.lean} includes all numbered
+results, the examples and the density argument. The five comparison
+targets in \texttt{Solution.lean} cover Theorems~\ref{main}, \ref{avoid}
+and~\ref{top} and Corollaries~\ref{generic} and~\ref{large}.
+The full project has a separate axiom check. Only propositional
+extensionality, classical choice and quotient soundness are used.
 
 The formal proof treats the two word arguments together. Given the
 desired accuracy at the endpoint, induction on the free product
@@ -822,6 +942,17 @@ the initial vertex precedes the terminal one, so after the first label
 has been fixed the admissible terminal labels form a member of
 $\mathcal U$. Intersecting this large endpoint condition with the
 finitely many large colour conditions gives the required assignment.
+
+In Proposition~\ref{symp} the formal proof obtains a slightly stronger
+intermediate conclusion. For any finite $S\subseteq S_x$ it finds
+one $w\in V$ such that $\langle u,w\rangle=1$ for every $u\in S$.
+Indeed, avoid all the prescribed moves in Step~1 and take $w=lhv$.
+This proves the claim about odd sums and lets Lean prove directly
+that the indicator of $S_x$ is additive. For Proposition~\ref{full}
+the code constructs the action and checks the geometric hypotheses.
+It proves the density implication independently of the source of
+singularity for $H$, so that Theorem~\ref{main} can also supply
+that premise.
 
 \subsection*{AI Declaration}
 GPT-6.3 Astra assisted substantially with the proof, writing and Lean
