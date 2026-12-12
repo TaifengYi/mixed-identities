@@ -58,28 +58,34 @@ subgroups $F$ with a retraction $\langle D,F\rangle\to F$ killing $D$.
 
 \section{Mixed identities}
 
-An action of a group $G$ on an infinite set $\om$ is \emph{oligomorphic}
-if the diagonal action on $\om^n$ has only finitely many orbits for
-each $n\geq1$. For instance, two tuples of rational numbers lie in
-the same orbit under $\Aut(\Q,<)$ precisely when their entries satisfy
-the same equalities and strict inequalities.
+An action of $G$ on an infinite set $\om$ is \emph{oligomorphic} if
+$G$ has finitely many orbits on $\om^n$ for each $n\ge1$. For
+$\Aut(\Q,<)$ the orbit of a tuple is determined by the equalities
+and strict inequalities among its entries.
 
-Let $F_r$ be the free group on $x_1,\ldots,x_r$. A \emph{word with
-constants} is an element $w$ of the free product $G*F_r$. To evaluate
-$w$ at $\mathbf g=(g_1,\ldots,g_r)\in G^r$, replace each $x_i$ by $g_i$
-and leave the constants unchanged. A nonidentity element of $G*F_r$
-is a \emph{mixed identity} of $G$ if every such evaluation gives $1$.
-The \emph{content} of $w$ is its image under the projection
-\[
- \ep:G*F_r\longrightarrow F_r,\qquad \ep|_G=1,\qquad \ep|_{F_r}=\mathrm{id}.
-\]
-We call $w$ \emph{singular} if $\ep(w)=1$ and \emph{regular} otherwise.
+Let $F_r$ be free on $x_1,\ldots,x_r$. A \emph{word with constants}
+$w\in G*F_r$ is evaluated at $\mathbf g\in G^r$ by replacing each $x_i$
+by $g_i$. If $w\ne1$ and $w(\mathbf g)=1$ for every $\mathbf g$,
+then $w$ is a \emph{mixed identity}. The projection
+$\ep:G*F_r\to F_r$ erasing the constants gives the \emph{content}
+$\ep(w)$. We call $w$ \emph{singular} if $\ep(w)=1$ and
+\emph{regular} otherwise.
 
 Bodirsky, Schneider and Thom~\cite[Conjecture~1]{BST} asked whether
 all mixed identities of the automorphism group of a countably infinite
 relational structure are singular whenever that group is oligomorphic.
-We prove the conjecture in the action formulation of Marimon and
-Pinsker~\cite[Conjecture~1.1]{MP}.
+
+\subsection*{Summary of results}
+Theorem~\ref{main} settles the conjecture in Marimon and Pinsker's
+action formulation~\cite[Conjecture~1.1]{MP}, and
+Propositions~\ref{symp} and~\ref{full} show that their geometric
+criterion holds for the full symplectic group of Section~\ref{sec:symp}
+but fails for every action of its dense finitary subgroup.
+For Roelcke precompact groups that are not precompact,
+Theorem~\ref{top} gives uniform separation of regular word values
+and, in the Polish case, yields dense free subgroups with retractions
+killing a prescribed countable subgroup
+(Corollaries~\ref{generic} and~\ref{large}).
 
 \begin{thm}\label{main}
 If $G$ admits an oligomorphic action on an infinite set, then every
@@ -119,26 +125,20 @@ every $e_{3j}$ for $j\ge4$ there as well. The edges $e_{31},e_{32}$
 are already in the closure, so it contains the whole graph, since
 $e_{jk}\in\cl(\{e_{3j},e_{3k}\})$ for distinct $j,k\ne3$.
 
-The group $\Sym(\N)$ itself acts without algebraicity on $\N$.
-More generally, a suitable action of any quotient suffices for
-singularity~\cite[Remark~2.5]{MP}. In particular, a finite cover
-inherits such an action from its base even if the cover does not split. Infinite-dimensional general linear groups
-also fall under~\cite[Corollary~4.5]{MP}, by linear span.
+Yet $\Sym(\N)$ acts without algebraicity on $\N$. A suitable action
+of any quotient suffices~\cite[Remark~2.5]{MP}, so even a nonsplit
+finite cover inherits one from its base. For infinite-dimensional
+general linear groups, linear span works~\cite[Corollary~4.5]{MP}.
 
-For the finitary symplectic group over $\mathbb F_2$ the criterion
-fails for every action, even one with a kernel. It does apply to
-the full group, and singularity passes to the finitary subgroup by
-density (Propositions~\ref{symp} and~\ref{full}). The distinction
-concerns the criterion itself. Singularity here was known~\cite[Theorem~A(ii)]{BEST}.
+In the symplectic example of Section~\ref{sec:symp}, singularity
+passes to the finitary subgroup by density. It was already known
+for that subgroup~\cite[Theorem~A(ii)]{BEST}.
 
 \subsection*{Why record the constants?}
 Once we decide where $h$ sends a point, we have also decided where
 $h^{-1}$ sends its image. Later occurrences of the same variable must
-respect that decision. Consider the word
-\[
-                         w=x c x^{-1} d x .
-\]
-With left actions the rightmost $x$ acts first. If a single element
+respect that decision. In $w=x c x^{-1}d x$ the rightmost $x$ acts
+first. If a single element
 $h$ sends $(a,da,cda)$ to $(b,db,cdb)$,
 the trajectory of $a$ is
 \[
