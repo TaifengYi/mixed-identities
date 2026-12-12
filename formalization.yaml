@@ -1,0 +1,117 @@
+version: "v0.4"
+project:
+  name: "Mixed identities in oligomorphic groups and word maps in Roelcke precompact groups"
+  description: >-
+    Every mixed identity of a group acting oligomorphically on an infinite set
+    has trivial projection to the free factor. We prove a pointwise avoidance
+    theorem allowing arbitrary permutation constants. In every Roelcke
+    precompact group which is not precompact, a regular word has an image
+    that fails to be left precompact on every nonempty open box. A uniform
+    separation theorem gives dense free subgroups with a prescribed
+    countable subgroup in the kernel of a retraction in the Polish case.
+  authors: ["Yi Taifeng"]
+  responsible_maintainers: ["Yi Taifeng"]
+  license: Apache-2.0
+
+sources:
+  - title: "Mixed identities in oligomorphic groups and word maps in Roelcke precompact groups"
+    authors: ["Yi Taifeng"]
+    type: other
+    id: "Yi Taifeng, manuscript/MixedIdentities-CMUC.pdf, 12 December 2026."
+    location: "Theorems 1, 2 and 4, Lemmas 3 and 5, Corollaries 6 and 7"
+    relationship: formalizes
+    note: >-
+      This project's informal proof was developed with AI assistance before the Lean code.
+      Proposition 8 is outside the scope of the formalization.
+  - title: "Mixed identities for oligomorphic automorphism groups"
+    authors: ["Manuel Bodirsky", "Jakob Schneider", "Andreas Thom"]
+    id: "https://doi.org/10.1017/jsl.2025.10123"
+    type: paper
+    location: "Conjecture 1"
+    relationship: background
+    note: "Source of the conjecture for automorphism groups of countably infinite relational structures."
+  - title: "All mixed identities are singular in groups with no algebraicity"
+    authors: ["Paolo Marimon", "Michael Pinsker"]
+    id: "https://arxiv.org/abs/2606.24741v2"
+    type: paper
+    location: "Conjecture 1.1, Theorem A and Theorem 3.8"
+    relationship: background
+    note: "Action formulation and previous positive results under additional hypotheses."
+
+classification:
+  arxiv: ["math.GR", "math.LO"]
+  msc2020: ["20B07", "20F70", "20E05", "22A05"]
+
+status:
+  scope: "The two permutation action theorems, the uniform escape theorem, its word-image consequence and both relative free subgroup corollaries."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: MixedIdentities.all_mixed_identities_singular
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: MixedIdentities.pointwise_avoidance
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: MixedIdentities.uniform_escape
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: MixedIdentities.image_not_left_precompact
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: MixedIdentities.relative_free_subgroups
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Model-assisted mathematical research, proof design and implementation by
+        Codex and a collaborating agent, with Lean, Lake, Mathlib and local proof checkers.
+      prompting_notes: >-
+        The human author directed the choice of a research problem, asked for
+        a proof and formalization using only standard axioms, and specified
+        attribution and licence.
+  notes: >-
+    The author credits GPT-6.3 Astra with substantial assistance on the proof,
+    writing and Lean formalization. Codex and a collaborating agent generated
+    the proof code and assisted with the argument, literature searches, writing
+    and local verification. See the author’s AI declaration in README.md.
+
+fidelity:
+  divergences: >-
+    The first statement permits arbitrary oligomorphic actions on infinite sets,
+    even nonfaithful ones. Pointwise constraints are explicit finite restrictions.
+    Iterated ultrafilters give the finite ordered homogeneity needed for the
+    proof. The topological assumptions use finite covers. The continuum family
+    is indexed by the product of the naturals and Cantor space. Its retraction
+    takes values in the abstract free group, identified with the image by
+    the proved injectivity. No external conjectures or literature lemmas are assumed.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The author reports verifying the arguments and manuscript citations
+    and takes responsibility for the contents.
+    Local compilation, axiom audit and comparison of exported statements and
+    solutions completed. See VERIFICATION.md for the environment and limitations.
+    No independent human review, public submission or registry acceptance is asserted.

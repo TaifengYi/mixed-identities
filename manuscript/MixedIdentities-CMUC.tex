@@ -1,0 +1,892 @@
+\documentclass[10pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,textwidth=124mm,textheight=186mm,centering,
+            headheight=12pt,headsep=14pt,footskip=24pt]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfauthor={Yi Taifeng},
+ pdftitle={Mixed identities in oligomorphic groups and word maps in Roelcke precompact groups}]{hyperref}
+
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Aut}{Aut}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\om}{\Omega}
+\newcommand{\BoxO}{\mathcal O}
+\DeclareMathOperator{\cl}{cl}
+% Unicode mappings for the Latin Modern large mathematical operators.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{intersectiontext}{22C2}
+  \pdfglyphtounicode{intersectiondisplay}{22C2}
+\fi
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\begin{document}
+\title[Mixed identities in oligomorphic groups]{Mixed identities in oligomorphic groups\\
+ and word maps in Roelcke precompact groups}
+\author[Yi Taifeng]{Yi Taifeng}
+\date{}
+\subjclass[2020]{Primary 20B07, 20F70. Secondary 20E05, 22A05}
+\keywords{Oligomorphic group, mixed identity, word map, free subgroup, Roelcke precompactness}
+
+\begin{abstract}
+We prove the conjecture of Bodirsky, Schneider and Thom that all
+mixed identities of infinite oligomorphic permutation groups are
+singular. The proof combines an ordered walk in a free group with
+Ramsey's theorem. No action of the finitary symplectic group over
+the two-element field meets Marimon and Pinsker's geometric criterion.
+In a Roelcke precompact group which is not precompact, regular word
+images on nonempty open boxes fail to be left precompact. In the
+Polish case, for each countable subgroup $D$ we obtain dense free
+subgroups $F$ with a retraction $\langle D,F\rangle\to F$ killing $D$.
+\end{abstract}
+\maketitle
+
+\section{Mixed identities}
+
+An action of a group $G$ on an infinite set $\om$ is \emph{oligomorphic}
+if the diagonal action on $\om^n$ has only finitely many orbits for
+each $n\geq1$. For instance, two tuples of rational numbers lie in
+the same orbit under $\Aut(\Q,<)$ precisely when their entries satisfy
+the same equalities and strict inequalities.
+
+Let $F_r$ be the free group on $x_1,\ldots,x_r$. A \emph{word with
+constants} is an element $w$ of the free product $G*F_r$. To evaluate
+$w$ at $\mathbf g=(g_1,\ldots,g_r)\in G^r$, replace each $x_i$ by $g_i$
+and leave the constants unchanged. A nonidentity element of $G*F_r$
+is a \emph{mixed identity} of $G$ if every such evaluation gives $1$.
+The \emph{content} of $w$ is its image under the projection
+\[
+ \ep:G*F_r\longrightarrow F_r,\qquad \ep|_G=1,\qquad \ep|_{F_r}=\mathrm{id}.
+\]
+We call $w$ \emph{singular} if $\ep(w)=1$ and \emph{regular} otherwise.
+
+Bodirsky, Schneider and Thom~\cite[Conjecture~1]{BST} asked whether
+all mixed identities of the automorphism group of a countably infinite
+relational structure are singular whenever that group is oligomorphic.
+We prove the conjecture in the action formulation of Marimon and
+Pinsker~\cite[Conjecture~1.1]{MP}.
+
+\begin{thm}\label{main}
+If $G$ admits an oligomorphic action on an infinite set, then every
+mixed identity of $G$ is singular.
+\end{thm}
+
+For a transposition $\tau\in\Sym(\N)$ the word $[\tau,x]^6$ is a singular
+mixed identity, since two transpositions have product of order $1$,
+$2$ or $3$~\cite[Section~3.1]{BST}.
+
+\subsection*{Which actions suffice?}
+For finite $A$ the algebraic closure of $A$ is the union of the finite
+orbits of its pointwise stabilizer. Marimon and Pinsker~\cite[Theorem~A]{MP}
+proved singularity whenever some action has no algebraicity, meaning
+that every finite set is algebraically closed. Their Theorem~3.8
+allows an invariant modular pregeometry satisfying the higher Neumann
+condition. Its closure $\cl$ contains algebraic closure
+\cite[Remark~2.24]{MP} and it must have infinite dimension, so no
+finite set spans the whole space. The exchange axiom says that
+$a\in\cl(A\cup\{b\})\setminus\cl(A)$ implies $b\in\cl(A\cup\{a\})$.
+
+The choice of action matters. For the group preserving a partition
+of $\N$ into pairs, algebraic closure simply adds the partners.
+This example is covered by~\cite[Corollary~4.5]{MP} and
+\cite[Corollary~3.2.1]{BST}. In contrast, let $\Sym(\N)$ act on all
+edges $e_{ij}=\{i,j\}$. An $n$-tuple uses at most $2n$ endpoints, so
+there are only finitely many patterns up to relabelling. Yet this
+action admits no such pregeometry.
+
+Indeed, the pointwise stabilizer of a finite set of edges preserves
+their finite set of endpoints. Every edge between those endpoints
+is therefore algebraic over the given edges. Thus $e_{13}\in\cl(\{e_{12},e_{34}\})$.
+If $e_{13}\in\cl(\{e_{12}\})$, invariance puts the entire star at $1$
+in that closure and hence every edge. Otherwise exchange gives
+$e_{34}\in\cl(\{e_{12},e_{13}\})$. Permutations fixing $1,2,3$ put
+every $e_{3j}$ for $j\ge4$ there as well. The edges $e_{31},e_{32}$
+are already in the closure, so it contains the whole graph, since
+$e_{jk}\in\cl(\{e_{3j},e_{3k}\})$ for distinct $j,k\ne3$.
+
+The group $\Sym(\N)$ itself acts without algebraicity on $\N$.
+More generally, a suitable action of any quotient suffices for
+singularity~\cite[Remark~2.5]{MP}. In particular, a finite cover
+inherits such an action from its base even if the cover does not split. Infinite-dimensional general linear groups
+also fall under~\cite[Corollary~4.5]{MP}, by linear span.
+
+There is nevertheless a distinction at the level of groups.
+Proposition~\ref{symp} rules out \emph{every} such action for the
+finitary symplectic group over $\mathbb F_2$, including actions with
+a kernel. Singularity for this particular group was already known
+\cite[Theorem~A]{BEST}.
+
+\subsection*{Why record the constants?}
+Once we decide where $h$ sends a point, we have also decided where
+$h^{-1}$ sends its image. Later occurrences of the same variable must
+respect that decision. Consider the word
+\[
+                         w=x c x^{-1} d x .
+\]
+With left actions the rightmost $x$ acts first. If a single element
+$h$ sends $(a,da,cda)$ to $(b,db,cdb)$,
+the trajectory of $a$ is
+\[
+ a\xrightarrow{h} b\xrightarrow{d} db\xrightarrow{h^{-1}} da
+  \xrightarrow{c} cda\xrightarrow{h} cdb .
+\]
+Thus $w(h)$ moves $a$ if $cdb\ne a$, with no need for $h$ to commute with $c$ or $d$.
+
+For a longer word, deleting the constants gives a walk in $F_r$.
+We put a tuple at each vertex. Each variable must carry a list of
+source tuples to a prescribed list of target tuples. Ordering the
+vertices makes both lists increasing, so Ramsey's theorem lets us
+arrange that their concatenations lie in the same orbit.
+
+\newpage
+\subsection*{A pointwise form}
+The argument allows the constants to be arbitrary permutations,
+even when the variables range over a proper subgroup of $\Sym(\om)$.
+
+\begin{thm}\label{avoid}
+Let $\rho:G\to\Sym(\om)$ be an oligomorphic action and let
+$w\in\Sym(\om)*F_r$ be regular. Fix $b_1,\ldots,b_r\in G$ and a
+finite set $P\subseteq\om$, and put
+\[
+ \BoxO=\{\mathbf g\in G^r:g_i a=b_i a
+           \text{ for all }a\in P\text{ and }1\le i\le r\}.
+\]
+Let $A\subseteq\om$ be infinite and assign to each $a\in A$ a finite
+set $E(a)\subseteq\om$. There are $\mathbf g\in\BoxO$ and $a\in A$
+such that
+\[
+                    w(\rho(g_1),\ldots,\rho(g_r))a\notin E(a).
+\]
+\end{thm}
+
+Every nonempty open set in $G^r$ for the induced pointwise topology
+contains such a box. To deduce Theorem~\ref{main}, map the constants
+of a regular word by $\rho$, preserving its content. With $P=\varnothing$,
+$A=\om$ and $E(a)=\{a\}$ the resulting evaluation moves a point.
+It is therefore nontrivial even if $\rho$ has a kernel.
+
+\section{An ordered walk in the free group}\label{sec:walk}
+
+Write a word as $s_n\cdots s_1$, where each $s_j$ is a constant or
+a letter $x_i^{\pm1}$. Read the letters in the order in which they act.
+From $s_j\cdots s_1$ form two products. Deleting the constants gives
+$v_j\in F_r$, and deleting the variable letters gives $c_j$ in the
+group of constants. Start with $v_0=c_0=1$. Thus a constant $d$ replaces
+$c$ by $dc$, while a variable letter $x_i^\delta$ replaces $v$ by
+$x_i^\delta v$. The last vertex $v_n$ is the content of the word.
+
+To follow this walk, we will attach a point $p_v$ to each vertex $v$
+visited and arrange that step $j$ ends at $c_jp_{v_j}$. For this
+we need a compatible order on the vertices. The next lemma follows
+by restricting a left-invariant order on $F_r$ and reversing it if
+necessary. We include the direct finite argument used in Lean.
+
+\begin{lem}\label{order}
+Let $T$ be a finite subset of $F_r$ and let $u,u'$ be distinct
+members of $T$. There is a linear order on $T$ in which $u<u'$ and
+each partial map
+\[
+       v\longmapsto x_i v,\qquad v\in D_i=\{v\in T:x_i v\in T\},
+\]
+is strictly increasing.
+\end{lem}
+
+\begin{proof}
+Visit $T$ in order of nondecreasing reduced word length, assigning
+distinct rational labels that preserve the required monotonicity.
+Each new vertex has at most one earlier neighbour in the left Cayley
+graph, since only cancellation of its first letter decreases length.
+
+If there is no earlier neighbour, use any unused rational. Otherwise
+write the new vertex as $sz$, where $z$ is old and $s$ is a signed
+generator. The known part of $y\mapsto sy$ is increasing, even for
+$s=x_i^{-1}$, by taking inverses of increasing partial bijections.
+Place the label of $sz$ above the old images $sy$ with $y<z$ and
+below those with $z<y$. The two finite sets of labels are strictly
+separated, with an empty side imposing no restriction. Any unused
+rational in the resulting interval takes care of the new edge and
+its reverse. Reverse the final order if needed to obtain $u<u'$.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{avoid}]
+Substitute $\rho(b_i)x_i$ for $x_i$, expanding an inverse as
+$x_i^{-1}\rho(b_i)^{-1}$. The content is unchanged. For the new word
+it suffices to choose the variables in the image of the pointwise
+stabilizer $H=G_{(P)}$, since $b_i h_i$ agrees with $b_i$ on $P$
+whenever $h_i\in H$. The action of $H$ is still oligomorphic. Indeed,
+prepend a fixed enumeration of $P$ to each tuple. Two enlarged tuples
+are in the same $G$-orbit precisely when the original ones are in the
+same $H$-orbit.
+
+Write the expanded word as $s_n\cdots s_1$ and form $c_j,v_j$ as
+above. Since $v_n\ne1$, Lemma~\ref{order} orders
+$T=\{v_0,\ldots,v_n\}$ with $1<v_n$. This orientation means that we need only choose
+distinct points $a_m\in A$ satisfying the one-sided condition
+\begin{equation}\label{sep}
+                   c_n a_m\notin E(a_k)\qquad(k<m).
+\end{equation}
+At each stage we avoid the previously chosen points and finitely
+many sets $c_n^{-1}E(a_k)$, all finite because $c_n$ is a permutation.
+
+Form the tuples $\tau_m=(c_0a_m,\ldots,c_na_m)$. For each
+$k=1,\ldots,|T|$, colour a set of indices $m_1<\cdots<m_k$ by the
+$H$-orbit of the concatenation of $\tau_{m_1},\ldots,\tau_{m_k}$.
+Oligomorphicity gives finitely many colours for each $k$, so successive
+applications of the infinite Ramsey theorem give an infinite set of
+indices homogeneous for all these colourings. Assign indices from
+this set to the vertices of $T$ in increasing order. Write $p_v=a_m$
+when $v$ receives the index $m$.
+
+List $D_i$ in increasing order. Lemma~\ref{order} puts the corresponding
+images $x_i v$ in increasing order as well. The two concatenations
+therefore lie in the same $H$-orbit, giving a \emph{single} $h_i\in H$
+such that
+\begin{equation}\label{transport}
+ h_i(c_jp_v)=c_jp_{x_i v}
+       \qquad(v\in D_i,\ 0\leq j\leq n).
+\end{equation}
+Here we suppress $\rho$ in the action. The lists may overlap, since
+equality of tuple orbits takes account of every coordinate at once.
+For instance, if $v,x_i v,x_i^2v$ all occur in the walk, the
+tuple at $x_i v$ is both a target and a source. Both requirements
+are imposed on the same $h_i$. If $D_i$ is empty, take $h_i=1$.
+
+We claim that the point reached from $p_1$ after $j$ steps is
+$c_jp_{v_j}$. This holds at $j=0$. For the induction step put
+$c=c_{j-1}$ and $v=v_{j-1}$. The three possibilities give
+\[
+\begin{alignedat}{2}
+ s_j=d          &\qquad & d(cp_v)          &=(dc)p_v,\\
+ s_j=x_i        &\qquad & h_i(cp_v)        &=c p_{x_i v},\\
+ s_j=x_i^{-1}   &\qquad & h_i^{-1}(cp_v)   &=c p_{x_i^{-1}v}.
+\end{alignedat}
+\]
+The second line uses~\eqref{transport} at $v$. In the third line,
+$x_i^{-1}v=v_j$ belongs to $D_i$ because $x_i v_j=v$, so we use the
+same equation at $v_j$ and read it backwards. Each right-hand side
+is $c_jp_{v_j}$, proving the claim.
+
+The index of $p_1$ precedes that of $p_{v_n}$. Thus~\eqref{sep} puts
+the endpoint $c_np_{v_n}$ outside $E(p_1)$. Taking $g_i=b_i h_i$
+gives the desired substitution in the original word.
+\end{proof}
+
+\newpage
+\subsection*{Infinitely many witnesses}
+Suppose that $\om$ is countably infinite and $G$ is a closed
+oligomorphic subgroup of $\Sym(\om)$ in the pointwise topology. For
+fixed $w,A,E$ as in Theorem~\ref{avoid}, a comeagre set of tuples
+$\mathbf g\in G^r$ satisfies
+\[
+              \bigl|\{a\in A:w(\mathbf g)a\notin E(a)\}\bigr|=\infty .
+\]
+Indeed, partition $A$ into countably many infinite sets $A_m$. For
+each $m$, having a witness in $A_m$ is open by continuity of evaluation
+on the discrete set $\om$, and dense by Theorem~\ref{avoid}. Their
+intersection is comeagre and dense by the Baire category theorem,
+since $G$ is Polish. In particular, taking $E(a)=\{a\}$ shows that
+for a generic substitution the word moves infinitely many points of $A$.
+
+\section{Uniform separation of word values}
+
+For a topological group $G$ call $K\subseteq G$ \emph{left precompact}
+if for every identity neighbourhood $V$ there is a finite $F\subseteq G$
+such that $K\subseteq FV$. For $K=G$ this is precompactness. The
+group is \emph{Roelcke precompact} if for each such $V$ a finite $F$
+satisfies $G=VFV$. Here products of subsets denote setwise products.
+
+An oligomorphic permutation group with the pointwise topology provides
+an example. The pointwise stabilizers $H$ of finite tuples $a$ form a
+neighbourhood basis at $1$, and the double cosets $HgH$ correspond
+to the $H$-orbits of the tuples $ga$. The argument in
+Section~\ref{sec:walk} gives only finitely many such orbits, so the
+group is Roelcke precompact. At least one point has infinite orbit,
+and its stabilizer has infinite index. Thus the group is not precompact.
+See also~\cite[Theorem~2.4]{T} for the countable case.
+
+In the proof of Theorem~\ref{avoid}, equal colours gave an element
+carrying one tuple onto another. Here we need an \emph{approximate
+translator}, a single $h\in G$ carrying each entry of the first
+tuple into a prescribed neighbourhood of the corresponding entry of
+the second. We keep the errors on the right, since left multiplication
+by $g$ takes $aV$ to $(ga)V$ without changing $V$.
+
+\begin{thm}\label{top}
+Suppose $G$ is Roelcke precompact but not precompact. There is a closed
+symmetric identity neighbourhood $U$ such that, with
+\[
+                  C=\bigcap_{x\in G}xUx^{-1},
+\]
+we have $w(\BoxO)\not\subseteq KC$ for every $r\geq1$, every regular
+$w\in G*F_r$, every nonempty open box $\BoxO\subseteq G^r$ and every
+left-precompact set $K\subseteq G$. In particular, $w(\BoxO)$ is not
+left precompact.
+\end{thm}
+
+The same $U$ works for all the words, boxes and sets $K$. Its
+conjugation-invariant core $C$ is closed and satisfies $Cx\subseteq xU$
+for every $x\in G$. This inclusion will let us use a starting point
+chosen only after $U$ has been fixed.
+
+\begin{lem}\label{approx}
+Let $G$ be Roelcke precompact, $V$ an identity neighbourhood and $m$
+a positive integer. There is a finite colouring of $G^m$ such that
+tuples $\bar y,\bar z$ of the same colour admit a single $h\in G$
+with $hy_j\in z_jV$ for all $j$.
+\end{lem}
+
+\begin{proof}
+We first show by induction on $m$ that for every symmetric identity
+neighbourhood $L$ there is a finite list of tuples $\bar q\in G^m$
+with the following property. For every $\bar y\in G^m$ one can choose
+$\bar q$ from the list and $t\in G$ with
+\[
+                         y_j\in t q_j L\qquad(1\leq j\leq m).
+\]
+For $m=1$ the tuple $(1)$ suffices. To pass from $m$ to $m+1$, take
+a symmetric neighbourhood $M$ with $M^2\subseteq L$ and obtain the
+list for $m$ and $M$. Choose a symmetric neighbourhood $W$ so small
+that $q_j^{-1}Wq_j\subseteq M$ for every entry of every tuple on
+this finite list.
+
+Roelcke precompactness at $W\cap L$ gives a finite $F$ with $G=WFL$.
+Form the new list by appending each possible $f\in F$ to each old
+tuple. Given $\bar y\in G^{m+1}$, choose $\bar q,t$ for its first
+$m$ entries and write $t^{-1}y_{m+1}=ufl$ with $u\in W$, $f\in F$
+and $l\in L$. Replacing $t$ by $tu$ gives
+\[
+   (tu)^{-1}y_j\in u^{-1}q_jM\subseteq q_jM^2\subseteq q_jL
+   \quad(j\le m),\qquad (tu)^{-1}y_{m+1}=fl .
+\]
+This proves the induction step.
+
+Finally choose a symmetric $L$ with $L^2\subseteq V$ and colour each
+tuple by a choice of $\bar q$ on its list. If $\bar y,\bar z$ have
+the same colour, take $h=t_{\bar z}t_{\bar y}^{-1}$ for the two
+corresponding choices of $t$. Then $z_j^{-1}hy_j\in L^{-1}L\subseteq V$
+for all $j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{top}]
+Choose an identity neighbourhood $N$ for which no finite family of
+left translates covers $G$. Take symmetric identity neighbourhoods
+$W,U$ with $W^2\subseteq N$ and $U^2\subseteq W$, taking $U$ closed.
+This is possible because the closure of a symmetric open identity
+neighbourhood $L$ is contained in $L^2$.
+
+Fix $w,\BoxO,K$. Take $\mathbf b\in\BoxO$ and an identity
+neighbourhood $B$ such that $b_1B\times\cdots\times b_rB\subseteq\BoxO$.
+Substitute $b_i x_i$ for $x_i$ as in Section~\ref{sec:walk}, and write
+the expanded word as $s_n\cdots s_1$. Use $v_j,c_j,T,D_i$ for this
+word. Let $\ell_j$ count the variable letters among $s_1,\ldots,s_j$,
+including inverses, and put $\ell=\ell_n$. Only these letters introduce
+errors, so choose a symmetric identity neighbourhood $V\subseteq B$
+with $V^\ell\subseteq U$.
+
+Order $T$ so that $1<v_n$. We choose a sequence $(a_m)$ in $G$ with
+\begin{equation}\label{topsep}
+                   c_n a_m\notin K a_k W\qquad(k<m).
+\end{equation}
+Indeed, for each $k<m$ cover $K$ by finitely many left translates
+of $a_kWa_k^{-1}$. Then $Ka_k$ is covered by finitely many left
+translates of $W$, and $Ka_k W$ by finitely many left translates
+of $W^2\subseteq N$. The choice of $N$ leaves room to choose $c_n a_m$
+outside all these sets at each finite stage.
+
+As before let $\tau_m=(c_0a_m,\ldots,c_na_m)$. This time prepend
+\emph{one extra entry} $1$ to each increasing concatenation of $k$
+tuples and apply Lemma~\ref{approx} to the resulting $1+k(n+1)$
+coordinates with neighbourhood $V$. Use Ramsey's theorem for
+$1\leq k\leq |T|$ and label the vertices as in the proof of
+Theorem~\ref{avoid}. Comparing the lists $D_i$ and $x_iD_i$ gives
+\begin{equation}\label{approxedge}
+ h_i\in V,\qquad h_i(c_jp_v)\in c_jp_{x_i v}V
+               \quad(v\in D_i,\ 0\le j\le n).
+\end{equation}
+The first inclusion comes from comparing the extra entry $1$ with
+itself. It ensures that $b_i h_i$ stays in the prescribed box in
+coordinate $i$. If $D_i$ is empty, take $h_i=1$.
+
+We claim that after $j$ steps the point reached from $p_1$ belongs to
+$c_jp_{v_j}V^{\ell_j}$, where $V^0=\{1\}$. This holds at $j=0$.
+Write the point before step $j$ as $cp_v e$, with $c=c_{j-1}$,
+$v=v_{j-1}$ and $e\in V^{\ell_{j-1}}$. A constant $d$ sends it to
+$(dc)p_v e$, leaving the error unchanged. At a positive step,
+\eqref{approxedge} gives
+\[
+             h_i(cp_v e)\in c p_{x_i v}V e
+                         \subseteq c p_{x_i v}V^{\ell_j}.
+\]
+At a negative step put $v'=x_i^{-1}v$. Since $v'\in D_i$, we have
+$h_i(cp_{v'})=cp_v t$ for some $t\in V$. Hence
+\[
+           h_i^{-1}(cp_v e)=cp_{v'}t^{-1}e
+                            \in cp_{v'}V^{\ell_j},
+\]
+using symmetry of $V$. This proves the claim, as each variable step
+increases the count by one.
+
+For $y=w(b_1h_1,\ldots,b_rh_r)$ we obtain $yp_1\in c_np_{v_n}U$.
+If $y\in KC$, then $yp_1\in Kp_1U$ by the defining property of $C$.
+Symmetry of $U$ gives
+\[
+                 c_np_{v_n}\in Kp_1U^2\subseteq Kp_1W,
+\]
+contradicting~\eqref{topsep}. Finally, if $w(\BoxO)$ were left
+precompact we could take $K=w(\BoxO)$, since $1\in C$.
+\end{proof}
+
+\subsection*{The core in permutation groups}
+Shrinking $U$ to a smaller closed symmetric identity neighbourhood
+can only shrink $C$ and hence $KC$, so the conclusion is preserved.
+For a closed oligomorphic subgroup of $\Sym(\N)$ choose a finite set
+whose pointwise stabilizer lies in $U$ and add a representative of
+each orbit. Take its pointwise stabilizer as the new $U$. It is
+clopen, and the translates of the finite set cover $\N$, so the
+new core is trivial. Taking $K=\{1\}$ recovers Theorem~\ref{main}
+in this case. Conversely, for any left-precompact $K$ each set $Ka$
+is finite, by covering $K$ by finitely many left cosets of the
+stabilizer of $a$. Thus Theorem~\ref{avoid} with $E(a)=Ka$ also
+gives the conclusion of Theorem~\ref{top} for this core.
+
+The core need not be trivial in general. For example,
+$\Sym(\N)\times\mathbb T$, where $\mathbb T$ is the circle group,
+is Roelcke precompact by taking products of finite covers, and its
+first factor prevents precompactness. Every identity neighbourhood
+contains nonidentity elements of the central circle factor, and each
+of these belongs to every conjugate of that neighbourhood.
+
+\section{Dense free subgroups and retractions}
+
+Macpherson~\cite{Mac} proved that the automorphism group of a
+countably infinite $\aleph_0$-categorical structure contains a dense
+free subgroup of countable rank. Dixon~\cite{D} showed that a generic
+finite tuple in $\Sym(\N)$ freely generates a free group.
+Gartside and Knight~\cite{GK} studied generic freeness in Polish groups,
+and Kechris and Rosendal~\cite[Section~6.9]{KR} related it to dense
+diagonal conjugacy classes. For $\Sym(\N)$, G\l\k{a}b and
+Strobin~\cite[Theorem~3.5]{GS} showed that a countable family of free
+generators can be extended to one of cardinality $2^{\aleph_0}$.
+
+Evans and Tsankov~\cite[Theorem~1.3]{ET} constructed free subgroups
+acting freely on certain coset spaces of non-archimedean Polish groups.
+In his work on property~(T), Ibarluc\'ia~\cite{I} obtained free
+subgroups of rank two in noncompact Roelcke precompact Polish groups.
+
+Fix a Polish group $G$ as in Theorem~\ref{top} and the closed set $C$
+given there. The constants allow us to prescribe a countable subgroup
+$D\le G$ in advance. We seek a dense free subgroup $F$ for which every
+relation among its generators and elements of $D$ remains a relation
+after erasing the elements of $D$. Equivalently, we want a retraction
+$\langle D,F\rangle\to F$ killing $D$. We shall also arrange
+$F\cap C=\{1\}$, with $C$ independent of the choice of $D$.
+
+Suppose
+that a family $(g_i)_{i\in J}$ has the following property. Whenever
+a regular word with constants in $D$ is evaluated at distinct indices
+of the family, its value lies outside $C$. Write $F(J)$ for the free
+group on $J$ and consider the homomorphisms
+\[
+ D*F(J)\xrightarrow{\ \pi\ }\langle D,g_i:i\in J\rangle,\qquad
+ D*F(J)\xrightarrow{\ \ep\ }F(J),
+\]
+where $\pi$ evaluates the word and $\ep$ deletes its constants.
+Every relation involves only finitely many indices. Since $1\in C$,
+every element of $\ker\pi$ is singular, so $\ker\pi\subseteq\ker\ep$.
+Thus $\ep$ factors through $\pi$. The induced map sends $g_i$ to
+the $i$th free generator and kills $D$. On $F=\langle g_i:i\in J\rangle$
+it is inverse to evaluation on $F(J)$. Hence the family freely
+generates $F$ and, on identifying $F(J)$ with $F$, we obtain the
+desired retraction. Words without constants give $F\cap C=\{1\}$.
+
+\begin{cor}\label{generic}
+For a comeagre set of sequences $(g_i)_{i\in\N}$ in $G^\N$, the set
+of entries is dense in $G$ and freely generates a subgroup $F$ with
+$F\cap C=\{1\}$. There is a retraction $\langle D,F\rangle\to F$
+killing $D$.
+\end{cor}
+
+\begin{proof}
+For each regular word $w$ over $D$ in $r$ variables, the condition
+$w(\mathbf g)\notin C$ is open by continuity and dense by
+Theorem~\ref{top} with $K=\{1\}$. Here we view the constants in $G$,
+which leaves the content unchanged. Pull this condition back to
+$G^\N$ along every projection to $r$ distinct coordinates. Such
+projections are continuous open surjections, so the inverse images
+remain open and dense.
+
+There are countably many words and projections. For each member of a
+countable basis of nonempty open sets, also require that some term
+of the sequence lie in that set. Each such requirement is open and
+dense since a basic open set in $G^\N$ leaves some coordinate free.
+The Baire category theorem and the preceding observation finish
+the proof.
+\end{proof}
+
+If $D\ne\{1\}$ this retraction cannot be continuous in the subspace
+topologies. Otherwise, composed with the inclusion into $G$, it would
+agree with the identity on the dense subgroup $F$ and hence everywhere
+on $\langle D,F\rangle$.
+
+\begin{cor}\label{large}
+There is a dense set of cardinality $2^{\aleph_0}$ freely generating
+a subgroup $F$ with $F\cap C=\{1\}$ and a retraction
+$\langle D,F\rangle\to F$ killing $D$.
+\end{cor}
+
+\begin{proof}
+With continuum many indices we can no longer list all choices of
+coordinates in a sequence. Mycielski's method~\cite{M} lets us impose
+the conditions on finite initial segments of branches instead.
+
+List the open dense conditions from regular words over $D$ on the
+finite powers of $G$. Fix a compatible complete metric and a countable
+basis $(O_n)_{n\geq1}$ of nonempty open sets. At stage $n$ start a
+new binary tree with root $O_n$. Give two children to this root and
+to each current leaf of the earlier trees.
+
+We seek one point for each child in its parent's open set, subject
+to the first $n$ conditions on every ordered tuple of distinct child
+positions of the appropriate arity. By the projection argument above,
+these are finitely many open dense conditions in a finite product.
+We may therefore choose all the points simultaneously. By openness
+and finiteness we can shrink around them to open neighbourhoods of
+diameter less than $2^{-n}$ with closures inside their parents, preserving
+the required conditions on products of these closures.
+
+Along each branch the closures are nested and their diameters tend to
+zero. Completeness gives a unique limit, which belongs to every open
+set on that branch since each child's closure lies inside its parent.
+Any finite tuple of distinct branches eventually occupies distinct
+positions at every later stage, so its limits satisfy every required
+condition. In particular, the word $x_1x_2^{-1}$ separates the limits
+of distinct branches since $1\in C$. Thus the set of limits has
+cardinality $2^{\aleph_0}$ and meets every $O_n$. Apply the observation
+at the start of the section.
+\end{proof}
+
+\subsection*{When is the generated group a free product?}
+The retraction leaves room for singular relations. For example,
+if $G=\Sym(\N)$ and $D$ contains a transposition $\tau$, the relation
+$[\tau,x]^6=1$ from Section~1 rules out injectivity of the natural
+map $D*F\to G$ for every nontrivial free subgroup $F$. Indeed, for
+$1\ne f\in F$ the word $[\tau,f]^6$ is reduced and nontrivial in
+$D*F$.
+
+There are also nontrivial choices of $D$ for which the map is
+injective, in every group under consideration. In Corollary~\ref{generic} start with trivial
+constants and single out one free generator $g$. Put $D=\langle g\rangle$
+and take $F$ to be the subgroup generated by the remaining entries.
+They are still dense, since $G$ has no isolated points. Indeed, a
+discrete Roelcke precompact group would be finite. Freeness now gives
+$\langle D,F\rangle\cong D*F$.
+
+The distinction is that in the second example we chose $D$ after
+constructing the free generators. This leaves the following question.
+\emph{For which countable subgroups $D\le G$ can one choose a dense set freely
+generating a subgroup $F$ with $F\cap C=\{1\}$ such that the natural
+map $D*F\to G$ is injective?}
+
+\newpage
+\section{A group outside the geometric hypotheses}\label{sec:symp}
+
+Let $V$ be the orthogonal direct sum of countably many symplectic
+planes over $\mathbb F_2$, with form $\langle\ ,\ \rangle$. Let $G$
+be the union of the symplectic groups of the first $n$ planes, each
+acting identically on the remaining planes. The singularity of mixed
+identities is known for this finitary group~\cite[Theorem~A]{BEST}
+and for the full symplectic group~\cite[Corollary~3.3.3]{BST}.
+Can the geometric criterion of~\cite[Theorem~3.8]{MP} explain the
+finitary case if we are free to change the action?
+
+\begin{prop}\label{symp}
+The natural action of $G$ on $V$ is oligomorphic. No action of $G$
+admits an invariant infinite-dimensional modular pregeometry with the
+higher Neumann property. In particular, $G$ has no action on an
+infinite set without algebraicity.
+\end{prop}
+
+We recall the condition from~\cite[Definitions~2.14 and~2.23]{MP}.
+A pregeometry is a closure operator of finite character satisfying
+exchange. Write $\dim$ for rank, the size of a basis. Modularity
+gives, for closed sets $P,Q$ of finite rank,
+\[
+  \dim\cl(P\cup Q)+\dim(P\cap Q)=\dim P+\dim Q.
+\]
+The higher Neumann property says that for finite point sets $B,C$,
+a point $a\notin\cl(B)$ and a finite $\Sigma\subseteq G$, there is
+$h$ in the pointwise stabilizer $G_{(B)}$ such that
+\begin{equation}\label{HN}
+       \cl(\Sigma h a)\cap\cl(C)=\cl(\varnothing).
+\end{equation}
+Here exchange identifies $a\notin\cl(B)$ with independence from $B$
+for a point outside $\cl(\varnothing)$. Points in $\cl(\varnothing)$
+impose no further condition. With the identity closure this property
+holds for actions without algebraicity, since the orbit of $a$ under
+$G_{(B)}$ can avoid the finite set $\Sigma^{-1}C$.
+
+\begin{proof}[Proof of Proposition~\ref{symp}]
+For $u\in V$ put $t_u(d)=d+\langle d,u\rangle u$. For $u\ne0$
+this is a symplectic transvection of order two, and
+$g t_u g^{-1}=t_{gu}$ for $g\in G$. We first check that these maps
+carry any tuple to any other with the same linear relations and
+pairings. Work in a finite sum of initial planes containing both tuples.
+Suppose we have matched the first few entries, with span $A$, and
+must send $b$ to $c$ next. We have $b+c\in A^\perp$, and if $b\in A$
+then $b=c$. Otherwise $b,c\notin A$. If $\langle b,c\rangle=1$,
+$t_{b+c}$ works. If $\langle b,c\rangle=0$, choose $d$ with
+\[
+        d+b\in A^\perp,\qquad \langle b,d\rangle=\langle c,d\rangle=1 .
+\]
+These linear conditions are consistent even if $b+c\in A$, since
+$\langle b+c,b\rangle=0$, and the form is nondegenerate. Now
+$t_{b+d}$ sends $b$ to $d$ and $t_{d+c}$ sends $d$ to $c$, both
+fixing $A$ pointwise. This completes the induction. There are finitely
+many possible data at each tuple length, giving oligomorphicity.
+Applying the argument to a basis and its image also shows that the
+transvections generate $G$.
+
+We turn to an arbitrary action of $G$ satisfying the geometric
+hypotheses. The proof has two steps. First, the transvections moving
+a point encode a linear functional. Then we show that the points
+moved by one transvection must all lie on a single line.
+
+Delete $\cl(\varnothing)$ and identify points having the same
+singleton closure. This preserves ranks and modularity, since closed
+sets correspond after the deletion and identification. It also
+preserves~\eqref{HN} by lifting $B,C,a$ to representatives, since an element
+fixing each representative fixes its class.
+Thus we may work on a set $X$ with $\cl(\varnothing)=\varnothing$
+and $\cl(\{x\})=\{x\}$. In particular, two different points span
+a line of rank two.
+
+Two consequences will be useful. No orbit lies in the closure of a
+finite set $C$, by~\eqref{HN} with $B=\varnothing$ and $\Sigma=\{1\}$.
+Also, a point with finite $G_{(B)}$-orbit lies in $\cl(B)$, by taking
+that orbit as $C$. If $z$ and $z'$ are distinct and their line misses
+$\cl(B)$, modularity gives
+\begin{equation}\label{line}
+          \dim\cl(B\cup\{z,z'\})=\dim\cl(B)+2 .
+\end{equation}
+Thus $z'\notin\cl(B\cup\{z\})$ and $G_{(B\cup\{z\})}z'$ is infinite.
+
+\smallskip
+\noindent\emph{Step 1. Which transvections move a given point?}
+Fix $x\in X$ and put $S_x=\{u:t_u x\ne x\}$. This set is nonempty,
+since the transvections generate $G$ and $Gx$ is infinite. We will
+show that $S_x$ is an affine hyperplane. The key is that an odd
+linear relation would force one of its transvections to commute with
+any given transvection.
+
+We claim that no odd number of members of $S_x$ sum to zero.
+Suppose $u_1+\cdots+u_m=0$ with $m$ odd and each $u_i\in S_x$.
+Put $K=\langle t_{u_i}:1\le i\le m\rangle$ and $B=Kx$. The group
+$K$ is finite, since it acts on finitely many initial planes and
+fixes the rest pointwise. Some $v$ satisfies $t_v x\notin\cl(B)$.
+Otherwise every $t_v$ would send $B$ into $\cl(B)$, since
+$t_v kx=k t_{k^{-1}v}x$ for $k\in K$. Then $\cl(B)$ would be
+$G$-invariant and contain $Gx$.
+
+Apply~\eqref{HN} to $a=t_v x$, $C=B$ and $\Sigma=K$. We obtain
+$h\in G_{(B)}$ such that $z=h t_v x$ satisfies
+$\cl(Kz)\cap\cl(B)=\varnothing$. Put $L=G_{(B\cup\{z\})}$.
+For every $l\in L$ at least one $i$ has
+$\langle u_i,lhv\rangle=0$, since these $m$ pairings sum to zero
+in $\mathbb F_2$ and $m$ is odd. Thus $t_{u_i}$ commutes
+with $t_{lhv}$. Since $l$ fixes $z$ and $lh$ fixes both $x$ and $t_{u_i}x$,
+we have $z=lh t_v x=t_{lhv}x$ and
+\[
+ t_{u_i}z=t_{u_i}t_{lhv}x=t_{lhv}t_{u_i}x
+          =l h t_v t_{u_i}x\ne z ,
+\]
+where the inequality follows from $t_{u_i}x\ne x$.
+Discard indices with $t_{u_i}z=z$. Every $l\in L$ must send at least
+one prescribed point $h t_v t_{u_i}x$ to the corresponding target
+$t_{u_i}z$. Each such target has
+infinite $L$-orbit by~\eqref{line}. Choose a finite subgroup $L_0$
+of $L$ in which each of these orbits has more than $m$ elements.
+This is possible by collecting finitely many witnesses for each
+orbit and using local finiteness. For each remaining $i$ the elements
+of $L_0$ sending the prescribed point to its target form either the
+empty set or a coset of the target stabilizer. They therefore account
+for less than $1/m$ of $L_0$. These possibilities cannot cover $L_0$,
+proving the claim.
+
+Consequently the assignment $u\mapsto1$ on $S_x$ extends to a linear
+functional $f_x$ on $V$, since every linear relation has even length.
+In fact
+\begin{equation}\label{functional}
+                   S_x=\{u:f_x(u)=1\}.
+\end{equation}
+To see this, take $u\in S_x$ and $d$ with $f_x(d)=1$. If
+$\langle u,d\rangle=1$, then $t_{u+d}$ fixes $x$ and takes $u$ to
+$d$, so $d\in S_x$ by conjugation. If $u,d$ are distinct and
+orthogonal, choose $e$ with
+$f_x(e)=\langle u,e\rangle=\langle d,e\rangle=1$ and apply the
+preceding argument twice. The three forms are independent, since
+the two pairing forms are independent and both vanish on $u$,
+whereas $f_x(u)=1$.
+This proves~\eqref{functional}, so $f_x$ is unique. Conjugation gives
+\[
+        f_{gx}=f_x\circ g^{-1},\qquad
+        f_{t_v x}=f_x+f_x(v)\langle\,\cdot\,,v\rangle .
+\]
+
+\smallskip
+\noindent\emph{Step 2. Which points does a given transvection move?}
+Write $M_v=\{x\in X:f_x(v)=1\}$. For $x\in M_v$ put $B=\{x,t_vx\}$.
+The two functionals attached to $B$ sum to $\langle\,\cdot\,,v\rangle$.
+Hence $G_{(B)}$ fixes $v$ by nondegeneracy and centralizes $t_v$.
+
+We show that $M_v\subseteq\cl(B)$. Otherwise apply~\eqref{HN} to
+$a\in M_v\setminus\cl(B)$, $C=B$ and $\Sigma=\{1,t_v\}$. We obtain
+$z=ha$ with $h\in G_{(B)}$, so $t_vz\ne z$ and the line through
+$z,t_vz$ misses $\cl(B)$. By~\eqref{line}, $t_vz$ has infinite orbit
+under $G_{(B\cup\{z\})}$. Yet this group fixes $t_vz$ because it
+centralizes $t_v$. This proves the inclusion.
+
+Fix $v$ with $M_v\ne\varnothing$. This set is infinite. Indeed, for
+$x\in M_v$ there are infinitely many $u\in v^\perp$ with $f_x(u)=1$,
+since $v$ itself is one solution. The points $t_u x$ are in $M_v$
+and have distinct functionals by nondegeneracy. For any $w$ with $\langle v,w\rangle=1$,
+the involution $t_v$ interchanges the two parts of $M_v$ given by
+$f_x(w)=0$ and $f_x(w)=1$. Thus $M_v\cap M_w$ is infinite. The
+lines containing $M_v$ and $M_w$ coincide, since two distinct points
+determine a line.
+
+Finally, for every $y\in X$ we can choose $w$ with
+$f_y(w)=\langle v,w\rangle=1$, since two nonzero linear forms over
+$\mathbb F_2$ are either equal or independent. Then $y\in M_w$, so
+the single line containing $M_v$ contains all of $X$. This contradicts
+infinite dimension.
+\end{proof}
+
+\section*{Formal verification}
+
+Theorems~\ref{main}, \ref{avoid} and~\ref{top} and
+Corollaries~\ref{generic} and~\ref{large} have been formalized in
+Lean~4.36.0 with the corresponding Mathlib release. The source is at
+\url{https://github.com/TaifengYi/mixed-identities}. The five
+declarations in \texttt{Solution.lean}, in the namespace
+\texttt{MixedIdentities}, use only propositional extensionality,
+classical choice and quotient soundness. Theorem~\ref{top} has
+separate declarations for uniform separation and for the failure of
+left precompactness. The two free subgroup corollaries share a single
+declaration. Proposition~\ref{symp}, the illustrative examples and the
+consequence about infinitely many witnesses are outside the scope
+of these checks.
+
+The formal proof treats the two word arguments together. Given the
+desired accuracy at the endpoint, induction on the free product
+supplies finitely many vertices and constants and a sufficient accuracy
+on their edges. For permutations the accuracy relation is equality.
+For the topological argument it is $x^{-1}y\in V$, and the inductive
+step for a product shrinks $V$ to allow for two successive errors.
+
+The Ramsey argument uses only finitely many comparisons of sublists.
+Lean makes these comparisons directly. Fix an ultrafilter $\mathcal U$
+on the set $X$ of possible labels and write $\mathcal U x\,P(x)$
+to mean $\{x\in X:P(x)\}\in\mathcal U$. Enumerate the vertices in
+increasing order. A property $P$ of their $m$ labels is large if
+\[
+                \mathcal U x_1\,\cdots\,\mathcal U x_m\,
+                           P(x_1,\ldots,x_m).
+\]
+Unused quantifiers can be dropped. Thus a property of the labels
+on an increasing $k$-element sublist is large precisely when it holds
+under the same $k$ successive quantifiers, irrespective of the positions
+of that sublist. Under a finite colouring of $X^k$ exactly one colour
+class is large. Consequently two specified increasing sublists of equal
+length have the same colour on a large set of assignments.
+
+In Theorem~\ref{avoid} take $X=A$ and extend the cofinite filter.
+In Theorem~\ref{top} take $X=G$ and an ultrafilter containing the
+complements of all left translates of $N$. These complements have the
+finite intersection property by the choice of $N$. In both arguments
+the initial vertex precedes the terminal one, so after the first label
+has been fixed the admissible terminal labels form a member of
+$\mathcal U$. Intersecting this large endpoint condition with the
+finitely many large colour conditions gives the required assignment.
+
+\subsection*{AI Declaration}
+GPT-6.3 Astra assisted substantially with the proof, writing and Lean
+formalization. The author has verified the arguments and manuscript
+citations and takes full responsibility for the contents.
+
+\begin{thebibliography}{BEST}
+\raggedright
+\bibitem[BST]{BST}
+Bodirsky M., Schneider J., Thom A.,
+\emph{Mixed identities for oligomorphic automorphism groups},
+J. Symbolic Logic, published online 19 August 2025, 1--23.
+\doi{10.1017/jsl.2025.10123}.
+\bibitem[BEST]{BEST}
+Bradford H., Ersoy K., Schneider J., Thom A.,
+\emph{Mixed identities for simple locally finite groups},
+preprint, 2026, \href{https://arxiv.org/abs/2608.14537}{arXiv:2608.14537}.
+\bibitem[D]{D}
+Dixon J.~D.,
+\emph{Most finitely generated permutation groups are free},
+Bull. London Math. Soc. \textbf{22} (1990), no.~3, 222--226.
+\doi{10.1112/blms/22.3.222}.
+\bibitem[ET]{ET}
+Evans D.~M., Tsankov T.,
+\emph{Free actions of free groups on countable structures and property (T)},
+Fund. Math. \textbf{232} (2016), no.~1, 49--63.
+\doi{10.4064/fm232-1-4}.
+\bibitem[GK]{GK}
+Gartside P.~M., Knight R.~W.,
+\emph{Ubiquity of free subgroups},
+Bull. London Math. Soc. \textbf{35} (2003), no.~5, 624--634.
+\doi{10.1112/S0024609303002194}.
+\bibitem[GS]{GS}
+G\l\k{a}b S., Strobin F.,
+\emph{Large free subgroups of automorphism groups of ultrahomogeneous spaces},
+Colloq. Math. \textbf{140} (2015), no.~2, 279--295.
+\doi{10.4064/cm140-2-7}.
+\bibitem[I]{I}
+Ibarluc\'ia T.,
+\emph{Infinite-dimensional Polish groups and Property (T)},
+Invent. Math. \textbf{223} (2021), no.~2, 725--757.
+\doi{10.1007/s00222-020-00998-z}.
+\bibitem[KR]{KR}
+Kechris A.~S., Rosendal C.,
+\emph{Turbulence, amalgamation, and generic automorphisms of homogeneous structures},
+Proc. London Math. Soc. (3) \textbf{94} (2007), no.~2, 302--350.
+\doi{10.1112/plms/pdl007}.
+\bibitem[Mac]{Mac}
+Macpherson H.~D.,
+\emph{Groups of automorphisms of $\aleph_0$-categorical structures},
+Quart. J. Math. Oxford Ser. (2) \textbf{37} (1986), no.~4, 449--465.
+\doi{10.1093/qmath/37.4.449}.
+\bibitem[MP]{MP}
+Marimon P., Pinsker M.,
+\emph{All mixed identities are singular in groups with no algebraicity},
+preprint, 2026, \href{https://arxiv.org/abs/2606.24741v2}{arXiv:2606.24741v2}.
+\bibitem[M]{M}
+Mycielski J.,
+\emph{Independent sets in topological algebras},
+Fund. Math. \textbf{55} (1964), no.~2, 139--147.
+\doi{10.4064/fm-55-2-139-147}.
+\bibitem[T]{T}
+Tsankov T.,
+\emph{Unitary representations of oligomorphic groups},
+Geom. Funct. Anal. \textbf{22} (2012), 528--555.
+\doi{10.1007/s00039-012-0156-9}.
+\end{thebibliography}
+\end{document}

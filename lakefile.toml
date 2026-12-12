@@ -1,0 +1,45 @@
+name = "OligomorphicIdentities"
+version = "1.0.0"
+defaultTargets = ["Solution", "Challenge"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Sampling"
+
+[[lean_lib]]
+name = "WalkOrder"
+
+[[lean_lib]]
+name = "Transport"
+
+[[lean_lib]]
+name = "Trajectory"
+
+[[lean_lib]]
+name = "Realize"
+
+[[lean_lib]]
+name = "Oligomorphic"
+
+[[lean_lib]]
+name = "Patterns"
+
+[[lean_lib]]
+name = "Roelcke"
+
+[[lean_lib]]
+name = "Relative"
+
+[[lean_lib]]
+name = "Mycielski"

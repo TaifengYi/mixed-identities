@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MixedIdentities.all_mixed_identities_singular",
+    "MixedIdentities.pointwise_avoidance",
+    "MixedIdentities.uniform_escape",
+    "MixedIdentities.image_not_left_precompact",
+    "MixedIdentities.relative_free_subgroups"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
