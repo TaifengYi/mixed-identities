@@ -1,5 +1,7 @@
 # Mixed identities in oligomorphic groups and word maps in Roelcke precompact groups
 
+**[Checked by Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000043&version=1).** Lean’s kernel, NanoDa and `con-ron` verified the five results listed below at [commit `8de8c16f`](https://github.com/TaifengYi/mixed-identities/tree/8de8c16f8f3c5434adaef4d9f2e6cbbfb1c2c873), including [the proof of the Bodirsky–Schneider–Thom conjecture](https://github.com/TaifengYi/mixed-identities/blob/8de8c16f8f3c5434adaef4d9f2e6cbbfb1c2c873/Oligomorphic.lean#L74-L111).
+
 **Author and responsible maintainer** — Yi Taifeng  
 **Lean 4.36.0** · **Mathlib v4.36.0** · [Apache-2.0](LICENSE)
 
@@ -71,7 +73,7 @@ lake comparator --paranoid
 
 [Challenge.lean](Challenge.lean) is an independent statement file with five intentional `sorry` placeholders. Its warnings are expected. The solution and all its proof modules contain no placeholders and never import the challenge. The two files declare the same names and must be loaded separately.
 
-[comparator.json](comparator.json) selects the five results. [formalization.yaml](formalization.yaml) records the sources, scope and attribution. [VERIFICATION.md](VERIFICATION.md) gives the local results and the limitation of the local comparison. No submission or registry acceptance is claimed.
+[comparator.json](comparator.json) selects the five results. [formalization.yaml](formalization.yaml) records the sources, scope and attribution. [VERIFICATION.md](VERIFICATION.md) gives the local results and the limitation of the local comparison.
 
 ## AI Declaration
 
